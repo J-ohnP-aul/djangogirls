@@ -8,19 +8,17 @@
 <body>
   <header>
     <h1><a href="/">nobles blog</a></h1>
+    <p>Total posts: {{ posts|length }}</p>
   </header>
-  
-  <article>
-    <time >published at 2026.4.28</time>
-    <h2><a href="">My launching post</a></h2>
-    <p>This is the base post above all</p>
-  </article>
 
-  <article>
-    <time >published at 2024.4.28</time>
-    <h2><a href="">prime 2</a></h2>
-    <p>TThis is 2nd prime post. close in hand with base</p>
-  </article>
+  {% for post in posts %}
+    <article>
+      <time >{{ post.published_date }}</time>
+      <h2><a href="">{{ post.title }}</a></h2>
+      <p>{{ post.text|linebreaks }}</p>
+    </article>    
+  {% endfor %}
+
 
 </body>
 </html>
